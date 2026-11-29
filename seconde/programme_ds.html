@@ -83,7 +83,6 @@
       justify-content: space-between;
       align-items: center;
       gap: 20px;
-
       padding: 13px 0;
     }
 
@@ -109,12 +108,43 @@
       text-decoration: none;
       font-size: 0.85em;
       opacity: 0.7;
-
       transition: opacity 0.2s ease;
     }
 
     .open-button:hover {
       opacity: 1;
+    }
+
+
+    /* DOCUMENTS DU DS 3 */
+
+    .ds3-documents .document {
+      flex-direction: row;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    .ds3-documents .open-button {
+      flex-shrink: 0;
+    }
+
+
+    /* IMAGE */
+
+    .seconde-image {
+      width: 320px;
+      max-width: 80%;
+      margin: 0 auto 45px auto;
+      background-color: #000;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .seconde-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
     }
 
 
@@ -137,6 +167,8 @@
     }
 
 
+    /* VERSION MOBILE */
+
     @media (max-width: 600px) {
 
       .document {
@@ -144,23 +176,23 @@
         align-items: flex-start;
       }
 
+      .ds3-documents {
+        padding-left: 15px;
+      }
+
+      .ds3-documents .document {
+        gap: 10px;
+      }
+
+      .ds3-documents .document-title {
+        font-size: 0.9em;
+      }
+
+      .ds3-documents .open-button {
+        font-size: 0.8em;
+      }
+
     }
-
-    .seconde-image {
-  width: 320px;
-  max-width: 80%;
-  margin: 0 auto 45px auto;
-  background-color: #000;
-  padding: 10px;
-  border-radius: 8px;
-}
-
-.seconde-image img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 4px;
-}
 
   </style>
 
@@ -169,166 +201,175 @@
 
 <body>
 
-<div class="container">
+  <div class="container">
 
+    <h1>Les DS</h1>
 
-  <h1>Les DS</h1>
+    <p class="subtitle">
+      Seconde - Physique Chimie
+    </p>
 
-  <p class="subtitle">
-    Seconde - Physique Chimie
-  </p>
+    <div class="separator"></div>
 
-  <div class="separator"></div>
+    <div class="seconde-image">
 
-<div class="seconde-image">
-  <img src="../images/image-terminale-2.png"
-       alt="Illustration Seconde Physique Chimie">
-</div>
+      <img
+        src="../images/image-terminale-2.png"
+        alt="Illustration Seconde Physique Chimie"
+      >
 
-  <!-- DS 1 -->
-
-  <details>
-
-    <summary>
-      Devoir surveillé n°1
-    </summary>
-
-    <div class="theme-content">
-      <div class="document">
-        <div class="document-info">
-
-          <span class="document-title">
-            Programme
-          </span>
-
-        </div>
-
-        <a
-          href="programme/2ND_DS_01_Programme.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-      </div>
     </div>
 
 
-    
-  </details>
+    <!-- DS 1 -->
 
+    <details>
 
-  
-  <!-- DS 2 -->
+      <summary>
+        Devoir surveillé n°1
+      </summary>
 
-  <details>
+      <div class="theme-content">
 
-    <summary>
-      Devoir surveillé n°2
-    </summary>
+        <div class="document">
 
-    <div class="theme-content">
-      <div class="document">
-        <div class="document-info">
+          <div class="document-info">
 
-          <span class="document-title">
-            Programme
-          </span>
+            <span class="document-title">
+              Programme
+            </span>
+
+          </div>
+
+          <a
+            href="programme/2ND_DS_01_Programme.pdf"
+            target="_blank"
+            class="open-button"
+          >
+            Ouvrir →
+          </a>
 
         </div>
 
-        <a
-          href="programme/2ND_DS_02_Programme.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
       </div>
-    </div>
+
+    </details>
 
 
-    
-  </details>
+    <!-- DS 2 -->
+
+    <details>
+
+      <summary>
+        Devoir surveillé n°2
+      </summary>
+
+      <div class="theme-content">
+
+        <div class="document">
+
+          <div class="document-info">
+
+            <span class="document-title">
+              Programme
+            </span>
+
+          </div>
+
+          <a
+            href="programme/2ND_DS_02_Programme.pdf"
+            target="_blank"
+            class="open-button"
+          >
+            Ouvrir →
+          </a>
+
+        </div>
+
+      </div>
+
+    </details>
 
 
-   <!-- DS 2 -->
+    <!-- DS 3 -->
 
-  <details>
+    <details>
 
-    <summary>
-      Devoir surveillé n°3
-    </summary>
+      <summary>
+        Devoir surveillé n°3
+      </summary>
 
-    <div class="theme-content">
-      <div class="document">
-        <div class="document-info">
+      <div class="theme-content ds3-documents">
+
+        <div class="document">
 
           <span class="document-title">
             Programme
           </span>
 
+          <a
+            href="programme/2ND_DS_03_Programme.pdf"
+            target="_blank"
+            rel="noopener"
+            class="open-button"
+          >
+            Ouvrir →
+          </a>
+
         </div>
 
-        <a
-          href="programme/2ND_DS_03_Programme.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-
-        <div class="document-info">
+        <div class="document">
 
           <span class="document-title">
             Correction du sujet 1
           </span>
 
+          <a
+            href="programme/2ND_DS_03_Correction_sujet_1.pdf"
+            target="_blank"
+            rel="noopener"
+            class="open-button"
+          >
+            Ouvrir →
+          </a>
+
         </div>
 
-        <a
-          href="programme/2ND_DS_03_Correction_sujet_1.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-
-        <div class="document-info">
+        <div class="document">
 
           <span class="document-title">
             Correction du sujet 2
           </span>
 
+          <a
+            href="programme/2ND_DS_03_Correction_sujet_2.pdf"
+            target="_blank"
+            rel="noopener"
+            class="open-button"
+          >
+            Ouvrir →
+          </a>
+
         </div>
 
-        <a
-          href="programme/2ND_DS_03_Correction_sujet_2.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-        
       </div>
+
+    </details>
+
+
+    <div class="navigation">
+
+      <a href="../seconde.html">
+        ← Seconde
+      </a>
+
+      <a href="../index.html">
+        Accueil
+      </a>
+
     </div>
-    
-  </details>
-
-  <div class="navigation">
-
-    <a href="../seconde.html">
-      ← Seconde
-    </a>
-
-    <a href="../index.html">
-      Accueil
-    </a>
 
   </div>
-
-
-</div>
 
 </body>
 
