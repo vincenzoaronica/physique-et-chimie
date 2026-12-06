@@ -352,7 +352,7 @@
         // Le couplage au chevalet favorise les modes dont la pente y est plus grande.
         const poids = amplitude * rang;
         const vitessePhase = 2 * Math.PI * rang * FREQUENCE_FONDAMENTALE;
-        const amortissement = 2.1 + .55 * rang;
+        const amortissement = .85 + .14 * rang;
         for (let i = 0; i < signal.length; i++) {
           const t = i / tampon.sampleRate;
           signal[i] += poids * Math.cos(vitessePhase * t) * Math.exp(-amortissement * t);
@@ -361,10 +361,10 @@
       let pic = 0;
       for (let i = 0; i < signal.length; i++) {
         const t = i / tampon.sampleRate;
-        signal[i] *= Math.min(1, t / .008, (duree - t) / .025);
+        signal[i] *= Math.min(1, t / .008, (duree - t) / .18);
         pic = Math.max(pic, Math.abs(signal[i]));
       }
-      const gain = pic > 0 ? .65 / pic : 0;
+      const gain = pic > 0 ? .9 / pic : 0;
       for (let i = 0; i < signal.length; i++) signal[i] *= gain;
       return tampon;
     }
@@ -453,4 +453,3 @@
   </script>
 </body>
 </html>
-
