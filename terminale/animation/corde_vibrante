@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vibration d’une corde de guitare</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #d9f7ff;
+      background: #02040d;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1160px; margin: auto; padding: 24px 20px; }
+    h1 { margin: 0 0 18px; text-align: center; font-size: clamp(1.3rem, 3vw, 1.85rem); font-weight: 550; }
+    .plot { position: relative; }
+    canvas { display: block; width: 100%; height: clamp(280px, 38vw, 440px); }
+    .empty { position: absolute; inset: 25% 12px auto; margin: 0; text-align: center; color: #a7c7d4; pointer-events: none; }
+    fieldset { min-width: 0; margin: 16px 0 0; padding: 8px 16px 12px; border: 1px solid #27445a; border-radius: 6px; }
+    legend { padding: 0 8px; color: #a7c7d4; font-size: .85rem; }
+    .courbes { display: grid; grid-template-columns: minmax(0, 1fr) max-content; column-gap: 12px; }
+    .selection, .modes, .visibilite, .groupes, .commandes, .actions, .reglages { display: flex; flex-wrap: wrap; align-items: center; }
+    .selection, .commandes { justify-content: space-between; gap: 8px 16px; }
+    .modes, .visibilite { gap: 4px 20px; }
+    .groupes, .actions, .reglages { gap: 8px; }
+    .commandes { margin-top: 16px; }
+    .courbes label { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; color: var(--couleur, #d9f7ff); cursor: pointer; }
+    input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: var(--couleur, #d9f7ff); cursor: pointer; }
+    #etiquette-somme { --couleur: #eaffff; }
+    button, select { font: inherit; color: inherit; border: 1px solid #27445a; border-radius: 5px; background: #10283a; }
+    button { min-height: 36px; padding: 5px 11px; cursor: pointer; }
+    button:enabled:hover, select:hover { background: #1b4056; }
+    button:disabled { opacity: .5; cursor: default; }
+    .groupes button { min-height: 32px; padding: 4px 7px; font-size: .83rem; background: transparent; }
+    .reglages { gap: 8px 14px; }
+    .reglages label { display: inline-flex; align-items: center; gap: 7px; color: #a7c7d4; font-size: .85rem; }
+    select { min-height: 36px; padding: 4px 7px; cursor: pointer; }
+    :focus-visible { outline: 2px solid #48e9ff; outline-offset: 3px; }
+    .status { margin: 10px 0 0; color: #ffd166; font-size: .83rem; }
+    .status:empty { display: none; }
+    @media (max-width: 650px) {
+      main { padding: 18px 10px; }
+      fieldset { padding-inline: 10px; }
+      .courbes { grid-template-columns: 1fr; }
+      .courbes fieldset + fieldset { margin-top: 10px; }
+      .modes { gap: 4px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Vibration d’une corde de guitare</h1>
+    <div class="plot">
+      <canvas id="corde" width="1120" height="440" role="img" aria-label="Déplacement transversal le long de la corde, entre deux extrémités fixes. Les traits colorés représentent les modes cochés et le trait blanc représente leur somme lorsqu’elle est affichée."></canvas>
+      <p id="vide" class="empty" role="status" hidden>Aucun mode sélectionné.</p>
+    </div>
+    <div class="courbes">
+      <fieldset>
+        <legend>Modes sélectionnés</legend>
+        <div class="selection">
+          <div id="modes" class="modes"></div>
+          <div class="groupes">
+            <button id="tout" type="button" aria-label="Cocher toutes les fréquences">Tout</button>
+            <button id="aucun" type="button" aria-label="Décocher toutes les fréquences">Aucun</button>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Affichage</legend>
+        <div class="visibilite">
+          <label><input id="voir-modes" type="checkbox" checked> Afficher les fₖ</label>
+          <label id="etiquette-somme"><input id="somme" type="checkbox" checked> Somme</label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="commandes">
+      <div class="actions">
+        <button id="pause" type="button" title="Pause ou reprise avec la barre espace">Pause</button>
+        <button id="reset" type="button" title="Recommencer avec la touche R">Recommencer</button>
+        <button id="ecouter" type="button" title="Écouter les modes cochés à leur fréquence réelle">Écouter</button>
+      </div>
+      <div class="reglages">
+        <label for="ralenti">Ralenti
+          <select id="ralenti">
+            <option value="120">×120</option>
+            <option value="240" selected>×240</option>
+            <option value="480">×480</option>
+            <option value="960">×960</option>
+          </select>
+        </label>
+        <label for="zoom">Zoom vertical
+          <select id="zoom">
+            <option value="1">×1</option>
+            <option value="2">×2</option>
+            <option value="5">×5</option>
+            <option value="10">×10</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p id="audio-statut" class="status" role="status"></p>
+    <p id="erreur" class="status" role="status"></p>
+    <noscript><p>Active JavaScript pour lancer l’animation.</p></noscript>
+  </main>
+  <script>
+  (() => {
+    "use strict";
+
+    const PARCOURS = 480;
+    const FREQUENCE_FONDAMENTALE = 82.41;
+    const POSITION_PINCEMENT = .22;
+    const AXE = "#426077";
+    const GRILLE = "#18354a";
+    const TEXTE = "#d9f7ff";
+    const SECONDAIRE = "#7fa6b8";
+    const SOMME = "#eaffff";
+    const COULEURS = ["#54dcea", "#b8a4ff", "#ffae6a", "#78e09e", "#ff8ab1", "#83b4ff", "#d9e474", "#f0a3ed"];
+    const parId = id => document.getElementById(id);
+    const canvas = parId("corde");
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      parId("erreur").textContent = "Le dessin de la corde est indisponible dans ce navigateur.";
+      return;
+    }
+
+    const ralenti = parId("ralenti");
+    const zoom = parId("zoom");
+    const voirModes = parId("voir-modes");
+    const somme = parId("somme");
+    const listeModes = parId("modes");
+    const pause = parId("pause");
+    const ecouter = parId("ecouter");
+    const format = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
+    const mouvementReduit = matchMedia("(prefers-reduced-motion: reduce)");
+    const Audio = window.AudioContext || window.webkitAudioContext;
+
+    let facteurRalenti = Number(ralenti.value);
+    let facteurZoom = Number(zoom.value);
+    let temps = 0;
+    let enPause = mouvementReduit.matches;
+    let image = null;
+    let dernierInstant = null;
+    let geometrie;
+    let selection;
+    const sommePixels = new Float64Array(PARCOURS + 1);
+    let contexteAudio;
+    let sourceAudio;
+    let demandeAudio = null;
+
+    const modes = COULEURS.map((couleur, index) => {
+      const rang = index + 1;
+      const ligne = document.createElement("label");
+      ligne.style.setProperty("--couleur", couleur);
+      const caseMode = document.createElement("input");
+      caseMode.type = "checkbox";
+      caseMode.checked = true;
+      ligne.append(caseMode, "f" + "₀₁₂₃₄₅₆₇"[index]);
+      listeModes.append(ligne);
+
+      const forme = Float64Array.from({ length: PARCOURS + 1 }, (_, i) =>
+        i === 0 || i === PARCOURS ? 0 : Math.sin(rang * Math.PI * i / PARCOURS)
+      );
+      // Coefficient de Fourier du profil triangulaire au lâcher de la corde.
+      const nPi = rang * Math.PI;
+      const p = POSITION_PINCEMENT;
+      const amplitude = 2 * Math.sin(nPi * p) / (nPi ** 2 * p * (1 - p));
+      return { rang, couleur, forme, caseMode, amplitude };
+    });
+
+    function redimensionner() {
+      const { width, height } = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      const gauche = width < 430 ? 48 : 56;
+      const droite = Math.max(gauche + 1, width - 18);
+      const haut = 14;
+      const bas = Math.max(haut + 1, height - 51);
+      geometrie = { width, height, dpr, gauche, droite, haut, bas };
+      dessiner();
+    }
+
+    function segment(x1, y1, x2, y2, couleur) {
+      ctx.strokeStyle = couleur;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+
+    function tracerCourbe(forme, echelle, couleur, largeur, opacite = 1) {
+      const { gauche, droite, haut, bas } = geometrie;
+      const centre = (haut + bas) / 2;
+      const pas = (droite - gauche) / PARCOURS;
+      ctx.strokeStyle = couleur;
+      ctx.lineWidth = largeur;
+      ctx.globalAlpha = opacite;
+      ctx.beginPath();
+      ctx.moveTo(gauche, centre);
+      for (let i = 1; i <= PARCOURS; i++) {
+        ctx.lineTo(gauche + i * pas, centre - echelle * forme[i]);
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    function dessiner() {
+      if (!geometrie) return;
+      const { width, height, dpr, gauche, droite, haut, bas } = geometrie;
+      const longueur = droite - gauche;
+      const centre = (haut + bas) / 2;
+      const unite = (bas - haut) * facteurZoom / 2.2;
+      const abscisse = x => gauche + longueur * x;
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "#07101f";
+      ctx.fillRect(gauche, haut, longueur, bas - haut);
+      ctx.lineWidth = 1;
+      ctx.font = "12px system-ui, sans-serif";
+      ctx.fillStyle = SECONDAIRE;
+      ctx.textAlign = "right";
+      for (const fraction of [-1, -.5, 0, .5, 1]) {
+        const valeur = fraction / facteurZoom;
+        const y = centre - unite * valeur;
+        segment(gauche, y, droite, y, valeur === 0 ? AXE : GRILLE);
+        ctx.fillText(format.format(valeur), gauche - 7, y + 4);
+      }
+      ctx.textAlign = "center";
+      const graduations = ["0", "L/4", "L/2", "3L/4", "L"];
+      graduations.forEach((nom, i) => {
+        const x = abscisse(i / 4);
+        segment(x, haut, x, bas, GRILLE);
+        ctx.fillText(nom, x, bas + 19);
+      });
+      ctx.strokeStyle = "#27445a";
+      ctx.strokeRect(gauche, haut, longueur, bas - haut);
+      ctx.fillStyle = TEXTE;
+      ctx.fillText("Position sur la corde", (gauche + droite) / 2, bas + 37);
+      ctx.save();
+      ctx.translate(12, centre);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText("Déplacement relatif", 0, 0);
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(gauche, haut, longueur, bas - haut);
+      ctx.clip();
+      ctx.lineJoin = "round";
+      sommePixels.fill(0);
+      const phase = 2 * Math.PI * FREQUENCE_FONDAMENTALE * temps;
+      const afficherModes = voirModes.checked;
+      const afficherSomme = somme.checked;
+      for (const mode of selection) {
+        // À la position x, uₙ(x,t) = Aₙ sin(nπx/L) cos(2π n f₀ t).
+        const amplitude = mode.amplitude * Math.cos(mode.rang * phase);
+        if (afficherSomme) {
+          for (let i = 0; i <= PARCOURS; i++) {
+            sommePixels[i] += amplitude * mode.forme[i];
+          }
+        }
+        if (afficherModes) {
+          tracerCourbe(mode.forme, amplitude * unite, mode.couleur, mode.rang === 1 ? 2 : 1.45, .83);
+        }
+      }
+      if (afficherSomme) {
+        tracerCourbe(sommePixels, unite, SOMME, 3);
+      }
+      ctx.restore();
+
+      for (const x of [gauche, droite]) {
+        ctx.fillStyle = "#132538";
+        ctx.strokeStyle = "#bed9ea";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(x, centre, 4.5, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+
+    function arreterAnimation() {
+      if (image !== null) cancelAnimationFrame(image);
+      image = null;
+      dernierInstant = null;
+    }
+
+    function programmer() {
+      if (!enPause && !document.hidden && image === null) image = requestAnimationFrame(animer);
+    }
+
+    function animer(instant) {
+      image = null;
+      if (enPause || document.hidden) return;
+      if (dernierInstant !== null) {
+        const delta = Math.min((instant - dernierInstant) / 1000, .1);
+        temps = (temps + delta / facteurRalenti) % (1 / FREQUENCE_FONDAMENTALE);
+      }
+      dernierInstant = instant;
+      dessiner();
+      programmer();
+    }
+
+    function afficherPause() {
+      pause.textContent = enPause ? "Reprendre" : "Pause";
+    }
+
+    function basculerPause() {
+      enPause = !enPause;
+      afficherPause();
+      arreterAnimation();
+      programmer();
+    }
+
+    function recommencer() {
+      temps = 0;
+      arreterAnimation();
+      dessiner();
+      programmer();
+    }
+
+    function afficherEcoute(active) {
+      ecouter.textContent = active ? "Couper le son" : "Écouter";
+    }
+
+    function arreterSon() {
+      demandeAudio = null;
+      if (sourceAudio) {
+        sourceAudio.stop();
+        sourceAudio = null;
+      }
+      afficherEcoute(false);
+    }
+
+    function actualiserSelection() {
+      arreterSon();
+      selection = modes.filter(mode => mode.caseMode.checked);
+      parId("vide").hidden = selection.length > 0;
+      parId("audio-statut").textContent = "";
+      ecouter.disabled = !Audio || selection.length === 0;
+      dessiner();
+    }
+
+    function fabriquerSon() {
+      const duree = 2.25;
+      const tampon = contexteAudio.createBuffer(1, Math.ceil(duree * contexteAudio.sampleRate), contexteAudio.sampleRate);
+      const signal = tampon.getChannelData(0);
+      for (const { rang, amplitude } of selection) {
+        // Le couplage au chevalet favorise les modes dont la pente y est plus grande.
+        const poids = amplitude * rang;
+        const vitessePhase = 2 * Math.PI * rang * FREQUENCE_FONDAMENTALE;
+        const amortissement = 2.1 + .55 * rang;
+        for (let i = 0; i < signal.length; i++) {
+          const t = i / tampon.sampleRate;
+          signal[i] += poids * Math.cos(vitessePhase * t) * Math.exp(-amortissement * t);
+        }
+      }
+      let pic = 0;
+      for (let i = 0; i < signal.length; i++) {
+        const t = i / tampon.sampleRate;
+        signal[i] *= Math.min(1, t / .008, (duree - t) / .025);
+        pic = Math.max(pic, Math.abs(signal[i]));
+      }
+      const gain = .25 / Math.max(1, pic);
+      for (let i = 0; i < signal.length; i++) signal[i] *= gain;
+      return tampon;
+    }
+
+    async function basculerSon() {
+      if (demandeAudio !== null) {
+        arreterSon();
+        return;
+      }
+      const demande = Symbol();
+      demandeAudio = demande;
+      const statut = parId("audio-statut");
+      statut.textContent = "";
+      afficherEcoute(true);
+      try {
+        if (!contexteAudio) contexteAudio = new Audio();
+        await contexteAudio.resume();
+        if (demande !== demandeAudio) return;
+        const source = contexteAudio.createBufferSource();
+        source.buffer = fabriquerSon();
+        source.connect(contexteAudio.destination);
+        source.addEventListener("ended", () => {
+          source.disconnect();
+          if (source !== sourceAudio) return;
+          sourceAudio = null;
+          demandeAudio = null;
+          afficherEcoute(false);
+        }, { once: true });
+        source.start();
+        sourceAudio = source;
+      } catch {
+        if (demande !== demandeAudio) return;
+        arreterSon();
+        statut.textContent = "La lecture du son est indisponible dans ce navigateur.";
+      }
+    }
+
+    function toutCocher(coche) {
+      for (const mode of modes) mode.caseMode.checked = coche;
+      actualiserSelection();
+    }
+
+    for (const { caseMode } of modes) caseMode.addEventListener("change", actualiserSelection);
+    parId("tout").addEventListener("click", () => toutCocher(true));
+    parId("aucun").addEventListener("click", () => toutCocher(false));
+    voirModes.addEventListener("change", dessiner);
+    somme.addEventListener("change", dessiner);
+    zoom.addEventListener("change", () => {
+      facteurZoom = Number(zoom.value);
+      dessiner();
+    });
+    ralenti.addEventListener("change", () => {
+      facteurRalenti = Number(ralenti.value);
+    });
+    pause.addEventListener("click", basculerPause);
+    parId("reset").addEventListener("click", recommencer);
+    ecouter.addEventListener("click", basculerSon);
+    document.addEventListener("keydown", event => {
+      if (event.repeat || event.altKey || event.ctrlKey || event.metaKey ||
+          (event.target instanceof Element && event.target.closest("input, button, select, textarea, a, [contenteditable]"))) return;
+      if (event.code === "Space") {
+        event.preventDefault();
+        basculerPause();
+      } else if (event.key.toLowerCase() === "r") {
+        event.preventDefault();
+        recommencer();
+      }
+    });
+    document.addEventListener("visibilitychange", () => {
+      arreterAnimation();
+      programmer();
+    });
+    window.addEventListener("pagehide", () => {
+      arreterAnimation();
+      arreterSon();
+    });
+    window.addEventListener("pageshow", programmer);
+    window.addEventListener("resize", redimensionner);
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(redimensionner).observe(canvas);
+
+    actualiserSelection();
+    afficherPause();
+    redimensionner();
+    programmer();
+  })();
+  </script>
+</body>
+</html>
+
