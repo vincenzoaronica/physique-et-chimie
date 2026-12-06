@@ -364,7 +364,7 @@
         signal[i] *= Math.min(1, t / .008, (duree - t) / .025);
         pic = Math.max(pic, Math.abs(signal[i]));
       }
-      const gain = .65 / Math.max(1, pic);
+      const gain = pic > 0 ? .65 / pic : 0;
       for (let i = 0; i < signal.length; i++) signal[i] *= gain;
       return tampon;
     }
