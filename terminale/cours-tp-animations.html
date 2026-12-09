@@ -1,20 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Les cours, TPs et animations - Terminale</title>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap"
-    rel="stylesheet"
-  >
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&amp;display=swap" rel="stylesheet">
 
   <style>
-
     body {
       margin: 0;
       min-height: 100vh;
@@ -30,28 +22,21 @@
       padding: 60px 20px;
     }
 
-    h1 {
+    h1, .subtitle {
       text-align: center;
       font-weight: 300;
-      letter-spacing: 2px;
     }
 
-    .subtitle {
-      text-align: center;
-      font-weight: 300;
-      opacity: 0.7;
-    }
+    h1 { letter-spacing: 2px; }
+    .subtitle { opacity: 0.7; }
 
     .separator {
       width: 60%;
       height: 2px;
       background-color: white;
-      margin: 30px auto 50px auto;
+      margin: 30px auto 50px;
       opacity: 0.8;
     }
-
-
-    /* THEMES */
 
     details {
       margin-bottom: 25px;
@@ -67,24 +52,10 @@
       padding: 12px 0;
     }
 
-    summary:hover {
-      opacity: 0.7;
-    }
-
-    .theme-content {
-      padding: 10px 0 10px 25px;
-    }
-
-
-    /* GROUPES : COURS / CORRECTION / TP / ANIMATION */
-
-    .document-group {
-      margin-bottom: 22px;
-    }
-
-    .document-group:last-child {
-      margin-bottom: 0;
-    }
+    summary:hover { opacity: 0.7; }
+    .theme-content { padding: 10px 0 10px 25px; }
+    .document-group { margin-bottom: 22px; }
+    .document-group:last-child { margin-bottom: 0; }
 
     .document-type {
       display: block;
@@ -95,8 +66,11 @@
       margin-bottom: 6px;
     }
 
-
-    /* DOCUMENTS DANS CHAQUE GROUPE */
+    .document-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
 
     .document {
       display: flex;
@@ -106,9 +80,7 @@
       padding: 4px 0;
     }
 
-    .document-title {
-      font-size: 0.95em;
-    }
+    .document-title { font-size: 0.95em; }
 
     .open-button {
       color: white;
@@ -119,17 +91,12 @@
       flex-shrink: 0;
     }
 
-    .open-button:hover {
-      opacity: 1;
-    }
-
-
-    /* IMAGE */
+    .open-button:hover { opacity: 1; }
 
     .terminale-image {
       width: 320px;
       max-width: 80%;
-      margin: 0 auto 45px auto;
+      margin: 0 auto 45px;
       background-color: #000;
       padding: 10px;
       border-radius: 8px;
@@ -141,9 +108,6 @@
       display: block;
       border-radius: 4px;
     }
-
-
-    /* NAVIGATION */
 
     .navigation {
       margin-top: 60px;
@@ -157,1054 +121,366 @@
       margin: 0 12px;
     }
 
-    .navigation a:hover {
-      color: white;
-    }
-
-
-    /* VERSION MOBILE */
+    .navigation a:hover { color: white; }
 
     @media (max-width: 600px) {
-
-      .container {
-        width: 90%;
-        padding: 40px 10px;
-      }
-
-      .theme-content {
-        padding-left: 15px;
-      }
-
-      .document {
-        gap: 10px;
-      }
-
-      .document-title {
-        font-size: 0.9em;
-      }
-
-      .open-button {
-        font-size: 0.8em;
-      }
-
+      .container { padding: 40px 10px; }
+      .theme-content { padding-left: 15px; }
+      .document { gap: 10px; }
+      .document-title { font-size: 0.9em; }
+      .open-button { font-size: 0.8em; }
     }
-
   </style>
-
 </head>
-
-
 <body>
+  <div class="container">
+    <h1>Les cours, TPs et animations</h1>
+    <p class="subtitle">Terminale - Physique Chimie</p>
+    <div class="separator"></div>
 
-<div class="container">
+    <div class="terminale-image">
+      <img src="../images/image-terminale-2.png" alt="Illustration Terminale Physique Chimie">
+    </div>
 
-
-  <h1>Les cours, TPs et animations</h1>
-
-  <p class="subtitle">
-    Terminale - Physique Chimie
-  </p>
-
-  <div class="separator"></div>
-
-
-  <div class="terminale-image">
-
-    <img
-      src="../images/image-terminale-2.png"
-      alt="Illustration Terminale Physique Chimie"
-    >
-
-  </div>
-
-
-
-  <!-- ================================================== -->
-  <!-- ACIDES ET BASES -->
-  <!-- ================================================== -->
-
-  <details>
-
-    <summary>
-      Acides et bases
-    </summary>
-
-    <div class="theme-content">
-
-
-      <!-- COURS -->
-
-      <div class="document-group">
-
-        <span class="document-type">
-          Cours
-        </span>
-
-        <div class="document">
-
-          <span class="document-title">
-            Cours 1 : Acides et bases
-          </span>
-
-          <a
-            href="cours/TSPE_Cours_01_Acide_Base.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
+    <!-- Pour ajouter une ressource, copie un bloc <li>…</li> dans la liste de la rubrique.
+         Modifie le titre et le chemin du fichier dans href. -->
+    <details>
+      <summary>Acides et bases</summary>
+      <div class="theme-content">
+        <!-- COURS -->
+        <div class="document-group">
+          <span class="document-type">Cours</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Cours 1 : Acides et bases</span>
+              <a class="open-button" href="cours/TSPE_Cours_01_Acide_Base.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
         </div>
 
-      </div>
-
-
-    
-
-      <!-- TP -->
-
-      <div class="document-group">
-
-        <span class="document-type">
-          TP
-        </span>
-
-        <div class="document">
-
-          <span class="document-title">
-            TP 1 - Mesures de pH
-          </span>
-
-          <a
-            href="tp/TSPE_TP_01_Mesure_de_pH.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
+        <!-- TP -->
+        <div class="document-group">
+          <span class="document-type">TP</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">TP 1 - Mesures de pH</span>
+              <a class="open-button" href="tp/TSPE_TP_01_Mesure_de_pH.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
         </div>
-
-      </div>
 
         <!-- CORRECTION -->
-
-      <div class="document-group">
-        <span class="document-type">
-          Correction
-        </span>
-        
-        <div class="document">
-          <span class="document-title">
-            Applications et exercices
-          </span>
-          <a
-            href="cours/TSPE_Cours_01_correction.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-      </div>
-
-
-    </div>
-
-  </details>
-
-
-
-  <!-- ================================================== -->
-  <!-- METHODES PHYSIQUES D'ANALYSE -->
-  <!-- ================================================== -->
-
-  <details>
-
-    <summary>
-      Méthodes physiques d'analyse
-    </summary>
-
-    <div class="theme-content">
-
-
-      <!-- COURS -->
-
-      <div class="document-group">
-
-        <span class="document-type">
-          Cours
-        </span>
-
-        <div class="document">
-
-          <span class="document-title">
-           Cours 2 :  Méthodes physiques d'analyse
-          </span>
-
-          <a
-            href="cours/TSPE_Cours_02_Methode_physique_analyse.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-      </div>
-
-       <!-- TP -->
-
-      <div class="document-group">
-
-        <span class="document-type">
-          TP
-        </span>
-
-        <div class="document">
-
-          <span class="document-title">
-            TP 2 - Dosage conductimétrique
-          </span>
-
-          <a
-            href="tp/TSPE_TP_02.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-      </div>
-
-
-
-            <!-- CORRECTION -->
-
-      <div class="document-group">
-
-        <span class="document-type">
-          Correction
-        </span>
-
-        <div class="document">
-
-          <span class="document-title">
-            Applications et exercices
-          </span>
-
-          <a
-            href="cours/TSPE_Cours_02_correction.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-
-         <div class="document">
-
-          <span class="document-title">
-            TP 2 - Dosage conductimétrique
-          </span>
-
-          <a
-            href="cours/TSPE_TP_02_Correction.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-
-      </div>
-
-
-    </div>
-
-  </details>
-
-
-  
-  <!-- ================================================== -->
-  <!-- Le mouvement -->
-  <!-- ================================================== -->
-
-  <details>
-
-    <summary>
-      Mouvement
-    </summary>
-
-    <div class="theme-content">
-
-
-      <!-- COURS -->
-
-      <div class="document-group">
-
-        <span class="document-type">
-          Cours
-        </span>
-
-        <div class="document">
-
-          <span class="document-title">
-            Cours 3 : Mouvement
-          </span>
-
-          <a
-            href="cours/TSPE_Cours_03.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-          </div>
-
-
-          <div class="document">
-
-          <span class="document-title">
-            Cours 4 : Mouvement et force
-          </span>
-
-          <a
-            href="cours/TSPE_Cours_04.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-
-        <div class="document">
-
-          <span class="document-title">
-            Cours 5 : Mouvement et champ uniforme
-          </span>
-
-          <a
-            href="cours/TSPE_Cours_05_Mouvement_champ_uniforme.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-      </div>
-
-            <!-- TP -->
-
-      <div class="document-group">
-
-        <span class="document-type">
-          TP
-        </span>
-
-        <div class="document">
-
-          <span class="document-title">
-            TP 3 - Mouvement
-          </span>
-
-          <a
-            href="tp/TSPE_TP_03_Mouvement.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-
-        <div class="document">
-
-          <span class="document-title">
-            TP 4 - Chute libre
-          </span>
-
-          <a
-            href="tp/TSPE_TP_04_Chute_libre.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-        <div class="document">
-
-        <span class="document-title">
-          TP 5 - Étude énergétique
-        </span>
-
-        <a
-          href="tp/TSPE_TP_05_Etude_energetique.pdf"
-          target="_blank"
-          rel="noopener"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-
-      </div>
-        
-      </div>
-
-                  <!-- CORRECTION -->
-
-      <div class="document-group">
-        <span class="document-type">
-          Correction
-        </span>
-
-        <div class="document">
-          <span class="document-title">
-            Cours 3 : Applications et exercices 
-          </span>
-
-          <a
-            href="cours/TSPE_Cours_03_correction.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-        
-        <div class="document">
-          <span class="document-title">
-            Cours 4 : Applications et exercices 
-          </span>
-
-          <a
-            href="cours/TSPE_Cours_04_correction.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-         <div class="document">
-          <span class="document-title">
-            Cours 5 : Applications et exercices 
-          </span>
-
-          <a
-            href="cours/TSPE_Cours_05_correction.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-         <div class="document">
-          <span class="document-title">
-            TP 4
-          </span>
-
-          <a
-            href="tp/TSPE_TP_04_Correction.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-         <div class="document">
-          <span class="document-title">
-            TP 5
-          </span>
-
-          <a
-            href="tp/TSPE_TP_05_Correction.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-         <div class="document">
-          <span class="document-title">
-            CC 1
-          </span>
-
-          <a
-            href="cc/TSPE_CC_01_correction.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-        
-      </div>
-
-          <!-- ANIMATION -->
-
-    <div class="document-group">
-
-      <span class="document-type">
-        Animation
-      </span>
-      
-        <!-- MOUVEMENT -->
-
-      <div class="document">
-        <span class="document-title">
-          Mouvement d'un point
-        </span>
-        <a
-          href="animation/le_mouvement.html"
-          target="_blank"
-          rel="noopener"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-      </div>
-
-        <!-- MOUVEMENT CIRCULAIRE -->
-
-      <div class="document">
-        <span class="document-title">
-          Mouvement circulaire
-        </span>
-        <a
-          href="animation/mouvement_circulaire.html"
-          target="_blank"
-          rel="noopener"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-      </div>
-
-
-    </div>
-      
-    </div>
-
-
-
-
-
-  </details>
-
-
-  <!-- ================================================== -->
-  <!-- METHODES CHIMIQUES D'ANALYSE -->
-  <!-- ================================================== -->
-
-  <details>
-
-    <summary>
-      Méthodes chimiques d'analyse
-    </summary>
-
-    <div class="theme-content">
-
-
-      <!-- COURS -->
-
-      <div class="document-group">
-
-        <span class="document-type">
-          Cours
-        </span>
-
-        <div class="document">
-
-          <span class="document-title">
-           Cours 6 :  Méthodes chimiques d'analyse
-          </span>
-
-          <a
-            href="cours/TSPE_Cours_06_Methode_chimique_analyse.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-      </div>
-
-       <!-- TP -->
-
-      <div class="document-group">
-
-        <span class="document-type">
-          TP
-        </span>
-
-        <div class="document">
-
-          <span class="document-title">
-            TP 6 - Titrage colorimétrique
-          </span>
-
-          <a
-            href="tp/TSPE_TP_06_Controle_titre_massique.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-        <div class="document">
-
-          <span class="document-title">
-            TP 7 - Titrage pH métrique
-          </span>
-
-          <a
-            href="tp/TSPE_TP_07_Titrage_pH_metrique.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-
-        
-        <div class="document">
-
-          <span class="document-title">
-            TP 8 - Titrage conductimétrique
-          </span>
-
-          <a
-            href="tp/TSPE_TP_08_Titrage_conductimetrique.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-      
-    </div>
-
-                      <!-- CORRECTION -->
-
-      <div class="document-group">
-        <span class="document-type">
-          Correction
-        </span>
-
-        <div class="document">
-          <span class="document-title">
-            Cours 6 : Applications et exercices
-          </span>
-
-          <a
-            href="cours/TSPE_Cours_06_Correction.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-        </div>
-        
-         <div class="document">
-          <span class="document-title">
-            TP 6
-          </span>
-
-          <a
-            href="tp/TSPE_TP_06_Correction.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-        </div>
-        
-
-      <div class="document">
-          <span class="document-title">
-            TP 7
-          </span>
-
-          <a
-            href="tp/TSPE_TP_07_Correction.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-        </div>
-        
-      <div class="document">
-          <span class="document-title">
-            TP 8
-          </span>
-
-          <a
-            href="tp/TSPE_TP_08_Correction.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-        </div>
-        
-      </div>
-
-      </div>
- </details>
-
-  <!-- ================================================== -->
-  <!-- SON ET  DOPPLER -->
-  <!-- ================================================== -->
-
-  <details>
-
-  <summary>
-    Son et  Doppler
-  </summary>
-
-  <div class="theme-content">
-
-    <!-- COURS -->
-
         <div class="document-group">
-
-        <span class="document-type">
-          Cours
-        </span>
-
-        <div class="document">
-
-          <span class="document-title">
-           Cours 7 :  Son et  Doppler
-          </span>
-
-          <a
-            href="cours/TSPE_Cours_07_Sons_Doppler.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
+          <span class="document-type">Correction</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Applications et exercices</span>
+              <a class="open-button" href="cours/TSPE_Cours_01_correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
         </div>
-
       </div>
-    
-<!-- TP -->
+    </details>
 
-      <div class="document-group">
-
-        <span class="document-type">
-          TP
-        </span>
-
-        <div class="document">
-
-          <span class="document-title">
-            TP 9 - Effet Doppler
-          </span>
-
-          <a
-            href="tp/TSPE_TP_09_Effet_Doppler.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
+    <details>
+      <summary>Méthodes physiques d'analyse</summary>
+      <div class="theme-content">
+        <!-- COURS -->
+        <div class="document-group">
+          <span class="document-type">Cours</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Cours 2 : Méthodes physiques d'analyse</span>
+              <a class="open-button" href="cours/TSPE_Cours_02_Methode_physique_analyse.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
         </div>
 
+        <!-- TP -->
+        <div class="document-group">
+          <span class="document-type">TP</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">TP 2 - Dosage conductimétrique</span>
+              <a class="open-button" href="tp/TSPE_TP_02.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- CORRECTION -->
+        <div class="document-group">
+          <span class="document-type">Correction</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Applications et exercices</span>
+              <a class="open-button" href="cours/TSPE_Cours_02_correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">TP 2 - Dosage conductimétrique</span>
+              <a class="open-button" href="cours/TSPE_TP_02_Correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Mouvement</summary>
+      <div class="theme-content">
+        <!-- COURS -->
+        <div class="document-group">
+          <span class="document-type">Cours</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Cours 3 : Mouvement</span>
+              <a class="open-button" href="cours/TSPE_Cours_03.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">Cours 4 : Mouvement et force</span>
+              <a class="open-button" href="cours/TSPE_Cours_04.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">Cours 5 : Mouvement et champ uniforme</span>
+              <a class="open-button" href="cours/TSPE_Cours_05_Mouvement_champ_uniforme.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- TP -->
+        <div class="document-group">
+          <span class="document-type">TP</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">TP 3 - Mouvement</span>
+              <a class="open-button" href="tp/TSPE_TP_03_Mouvement.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">TP 4 - Chute libre</span>
+              <a class="open-button" href="tp/TSPE_TP_04_Chute_libre.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">TP 5 - Étude énergétique</span>
+              <a class="open-button" href="tp/TSPE_TP_05_Etude_energetique.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- CORRECTION -->
+        <div class="document-group">
+          <span class="document-type">Correction</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Cours 3 : Applications et exercices</span>
+              <a class="open-button" href="cours/TSPE_Cours_03_correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">Cours 4 : Applications et exercices</span>
+              <a class="open-button" href="cours/TSPE_Cours_04_correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">Cours 5 : Applications et exercices</span>
+              <a class="open-button" href="cours/TSPE_Cours_05_correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">TP 4</span>
+              <a class="open-button" href="tp/TSPE_TP_04_Correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">TP 5</span>
+              <a class="open-button" href="tp/TSPE_TP_05_Correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">CC 1</span>
+              <a class="open-button" href="cc/TSPE_CC_01_correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- ANIMATION -->
+        <div class="document-group">
+          <span class="document-type">Animation</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Mouvement d'un point</span>
+              <a class="open-button" href="animation/le_mouvement.html" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">Mouvement circulaire</span>
+              <a class="open-button" href="animation/mouvement_circulaire.html" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Méthodes chimiques d'analyse</summary>
+      <div class="theme-content">
+        <!-- COURS -->
+        <div class="document-group">
+          <span class="document-type">Cours</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Cours 6 : Méthodes chimiques d'analyse</span>
+              <a class="open-button" href="cours/TSPE_Cours_06_Methode_chimique_analyse.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- TP -->
+        <div class="document-group">
+          <span class="document-type">TP</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">TP 6 - Titrage colorimétrique</span>
+              <a class="open-button" href="tp/TSPE_TP_06_Controle_titre_massique.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">TP 7 - Titrage pH métrique</span>
+              <a class="open-button" href="tp/TSPE_TP_07_Titrage_pH_metrique.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">TP 8 - Titrage conductimétrique</span>
+              <a class="open-button" href="tp/TSPE_TP_08_Titrage_conductimetrique.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- CORRECTION -->
+        <div class="document-group">
+          <span class="document-type">Correction</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Cours 6 : Applications et exercices</span>
+              <a class="open-button" href="cours/TSPE_Cours_06_Correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">TP 6</span>
+              <a class="open-button" href="tp/TSPE_TP_06_Correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">TP 7</span>
+              <a class="open-button" href="tp/TSPE_TP_07_Correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">TP 8</span>
+              <a class="open-button" href="tp/TSPE_TP_08_Correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Son et Doppler</summary>
+      <div class="theme-content">
+        <!-- COURS -->
+        <div class="document-group">
+          <span class="document-type">Cours</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Cours 7 : Son et Doppler</span>
+              <a class="open-button" href="cours/TSPE_Cours_07_Sons_Doppler.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- TP -->
+        <div class="document-group">
+          <span class="document-type">TP</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">TP 9 - Effet Doppler</span>
+              <a class="open-button" href="tp/TSPE_TP_09_Effet_Doppler.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- CORRECTION -->
+        <div class="document-group">
+          <span class="document-type">Correction</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Cours 7 : Applications et exercices</span>
+              <a class="open-button" href="cours/TSPE_Cours_07_Correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">TP 9</span>
+              <a class="open-button" href="tp/TSPE_TP_09_Correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- ANIMATION -->
+        <div class="document-group">
+          <span class="document-type">Animation</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Le son</span>
+              <a class="open-button" href="animation/le_son.html" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">Effet Doppler</span>
+              <a class="open-button" href="animation/effet_doppler.html" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Diffraction et Interférence</summary>
+      <div class="theme-content">
+        <!-- ANIMATION -->
+        <div class="document-group">
+          <span class="document-type">Animation</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Somme de deux ondes</span>
+              <a class="open-button" href="animation/somme_ondes.html" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">Diffraction</span>
+              <a class="open-button" href="animation/diffraction.html" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">Interférence 2D</span>
+              <a class="open-button" href="animation/interference_2D.html" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">Interférence Condition</span>
+              <a class="open-button" href="animation/interference_constructive.html" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <div class="navigation">
+      <a href="../terminale.html">← Terminale</a>
+      <a href="../index.html">Accueil</a>
     </div>
-
-               <!-- CORRECTION -->
-
-      <div class="document-group">
-        
-        <span class="document-type">
-          Correction
-        </span>
-
-        <div class="document">
-          <span class="document-title">
-            Cours 7 : Applications et exercices
-          </span>
-
-          <a
-            href="cours/TSPE_Cours_07_Correction.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-        </div>
-        
-
-      <div class="document">
-          <span class="document-title">
-            TP 9
-          </span>
-
-          <a
-            href="tp/TSPE_TP_09_Correction.pdf"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-        </div>
-        
-      </div>
-
-
-
-    <!-- ANIMATION -->
-
-    <div class="document-group">
-
-      <span class="document-type">
-        Animation
-      </span>
-
-      <!-- LE SON -->
-
-      <div class="document">
-
-        <span class="document-title">
-          Le son
-        </span>
-
-        <a
-          href="animation/le_son.html"
-          target="_blank"
-          rel="noopener"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-
-      </div>
-
-
-      <!-- EFFET DOPPLER -->
-
-      <div class="document">
-
-        <span class="document-title">
-          Effet Doppler
-        </span>
-
-        <a
-          href="animation/effet_doppler.html"
-          target="_blank"
-          rel="noopener"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-
-      </div>
-
-    </div>
-
   </div>
-
-</details>
-
-
-
-  <!-- ================================================== -->
-  <!-- DIFFRACTION ET INTERFERENCE -->
-  <!-- ================================================== -->
-
-  <details>
-
-    <summary>
-      Diffraction et Interférence
-    </summary>
-
-    <div class="theme-content">
-
-
-      <!-- ANIMATION -->
-
-      <div class="document-group">
-
-        <span class="document-type">
-          Animation
-        </span>
-
-        <!-- Somme onde -->
-
-        <div class="document">
-
-          <span class="document-title">
-            Somme de deux ondes
-          </span>
-
-          <a
-            href="animation/somme_ondes.html"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-
-        <!-- DIFFRACTION -->
-
-        <div class="document">
-
-          <span class="document-title">
-            Diffraction
-          </span>
-
-          <a
-            href="animation/diffraction.html"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-
-        <!-- INTERFERENCE 2D -->
-
-        <div class="document">
-
-          <span class="document-title">
-            Interférence 2D
-          </span>
-
-          <a
-            href="animation/interference_2D.html"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-
-        <!-- INTERFERENCE CONDITION -->
-
-        <div class="document">
-
-          <span class="document-title">
-            Interférence Condition
-          </span>
-
-          <a
-            href="animation/interference_constructive.html"
-            target="_blank"
-            rel="noopener"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-
-      </div>
-
-
-    </div>
-
-  </details>
-
-
-
-  <!-- ================================================== -->
-  <!-- NAVIGATION -->
-  <!-- ================================================== -->
-
-  <div class="navigation">
-
-    <a href="../terminale.html">
-      ← Terminale
-    </a>
-
-    <a href="../index.html">
-      Accueil
-    </a>
-
-  </div>
-
-
-</div>
-
 </body>
-
 </html>
