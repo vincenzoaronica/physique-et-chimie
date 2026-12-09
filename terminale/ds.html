@@ -1,20 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Les DS - Terminale</title>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap"
-    rel="stylesheet"
-  >
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&amp;display=swap" rel="stylesheet">
 
   <style>
-
     body {
       margin: 0;
       min-height: 100vh;
@@ -30,28 +22,21 @@
       padding: 60px 20px;
     }
 
-    h1 {
+    h1, .subtitle {
       text-align: center;
       font-weight: 300;
-      letter-spacing: 2px;
     }
 
-    .subtitle {
-      text-align: center;
-      font-weight: 300;
-      opacity: 0.7;
-    }
+    h1 { letter-spacing: 2px; }
+    .subtitle { opacity: 0.7; }
 
     .separator {
       width: 60%;
       height: 2px;
       background-color: white;
-      margin: 30px auto 50px auto;
+      margin: 30px auto 50px;
       opacity: 0.8;
     }
-
-
-    /* THEMES */
 
     details {
       margin-bottom: 25px;
@@ -67,16 +52,13 @@
       padding: 12px 0;
     }
 
-    summary:hover {
-      opacity: 0.7;
-    }
+    summary:hover { opacity: 0.7; }
 
-    .theme-content {
+    .document-list {
+      list-style: none;
+      margin: 0;
       padding: 10px 0 10px 25px;
     }
-
-
-    /* DOCUMENTS */
 
     .document {
       display: flex;
@@ -86,22 +68,7 @@
       padding: 13px 0;
     }
 
-    .document-info {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .document-type {
-      font-size: 0.72em;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      opacity: 0.5;
-    }
-
-    .document-title {
-      font-size: 0.95em;
-    }
+    .document-title { font-size: 0.95em; }
 
     .open-button {
       color: white;
@@ -111,30 +78,12 @@
       transition: opacity 0.2s ease;
     }
 
-    .open-button:hover {
-      opacity: 1;
-    }
-
-
-    /* DOCUMENTS DU DS 3 */
-
-    .ds3-documents .document {
-      flex-direction: row;
-      align-items: center;
-      padding: 4px 0;
-    }
-
-    .ds3-documents .open-button {
-      flex-shrink: 0;
-    }
-
-
-    /* IMAGE */
+    .open-button:hover { opacity: 1; }
 
     .seconde-image {
       width: 320px;
       max-width: 80%;
-      margin: 0 auto 45px auto;
+      margin: 0 auto 45px;
       background-color: #000;
       padding: 10px;
       border-radius: 8px;
@@ -146,9 +95,6 @@
       display: block;
       border-radius: 4px;
     }
-
-
-    /* NAVIGATION */
 
     .navigation {
       margin-top: 60px;
@@ -162,116 +108,44 @@
       margin: 0 12px;
     }
 
-    .navigation a:hover {
-      color: white;
-    }
-
-
-    /* VERSION MOBILE */
+    .navigation a:hover { color: white; }
 
     @media (max-width: 600px) {
-
       .document {
         flex-direction: column;
         align-items: flex-start;
       }
-
-      .ds3-documents {
-        padding-left: 15px;
-      }
-
-      .ds3-documents .document {
-        gap: 10px;
-      }
-
-      .ds3-documents .document-title {
-        font-size: 0.9em;
-      }
-
-      .ds3-documents .open-button {
-        font-size: 0.8em;
-      }
-
     }
-
   </style>
-
 </head>
-
-
 <body>
-
   <div class="container">
-
     <h1>Les DS</h1>
-
-    <p class="subtitle">
-      Terminale - Physique Chimie
-    </p>
-
+    <p class="subtitle">Terminale - Physique Chimie</p>
     <div class="separator"></div>
 
     <div class="seconde-image">
-
-      <img
-        src="../images/image-terminale-2.png"
-        alt="Illustration Term Physique Chimie"
-      >
-
+      <img src="../images/image-terminale-2.png" alt="Illustration Term Physique Chimie">
     </div>
 
+    <!-- Pour ajouter un DS, copie un bloc <details>…</details> et adapte son numéro. -->
+    <!-- Pour ajouter un document, copie un bloc <li>…</li> dans la liste du DS. -->
 
-    <!-- DS 1 -->
-
+    <!-- DS 4 -->
     <details>
-
-      <summary>
-        Devoir surveillé n°4
-      </summary>
-
-      <div class="theme-content">
-
-        <div class="document">
-
-          <div class="document-info">
-
-            <span class="document-title">
-              Programme
-            </span>
-
-          </div>
-
-          <a
-            href="ds/Programme_DS4.pdf"
-            target="_blank"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-
-        </div>
-
-      </div>
-
+      <summary>Devoir surveillé n°4</summary>
+      <ul class="document-list">
+        <li class="document">
+          <span class="document-title">Programme</span>
+          <a class="open-button" href="ds/Programme_DS4.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+        </li>
+      </ul>
     </details>
 
-
-  
-
     <div class="navigation">
-
-      <a href="../terminale.html">
-        ← Terminale
-      </a>
-
-      <a href="../index.html">
-        Accueil
-      </a>
-
+      <a href="../terminale.html">← Terminale</a>
+      <a href="../index.html">Accueil</a>
     </div>
-
   </div>
-
 </body>
-
 </html>
