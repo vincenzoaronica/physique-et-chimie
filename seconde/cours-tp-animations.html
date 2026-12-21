@@ -1,20 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Les cours, TPs et animations - Seconde </title>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap"
-    rel="stylesheet"
-  >
+  <title>Les cours, TPs et animations - Seconde</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&amp;display=swap" rel="stylesheet">
 
   <style>
-
     body {
       margin: 0;
       min-height: 100vh;
@@ -30,28 +22,21 @@
       padding: 60px 20px;
     }
 
-    h1 {
+    h1, .subtitle {
       text-align: center;
       font-weight: 300;
-      letter-spacing: 2px;
     }
 
-    .subtitle {
-      text-align: center;
-      font-weight: 300;
-      opacity: 0.7;
-    }
+    h1 { letter-spacing: 2px; }
+    .subtitle { opacity: 0.7; }
 
     .separator {
       width: 60%;
       height: 2px;
       background-color: white;
-      margin: 30px auto 50px auto;
+      margin: 30px auto 50px;
       opacity: 0.8;
     }
-
-
-    /* THEMES */
 
     details {
       margin-bottom: 25px;
@@ -67,24 +52,10 @@
       padding: 12px 0;
     }
 
-    summary:hover {
-      opacity: 0.7;
-    }
-
-    .theme-content {
-      padding: 10px 0 10px 25px;
-    }
-
-
-    /* GROUPES : COURS / CORRECTION / TP / ANIMATION */
-
-    .document-group {
-      margin-bottom: 22px;
-    }
-
-    .document-group:last-child {
-      margin-bottom: 0;
-    }
+    summary:hover { opacity: 0.7; }
+    .theme-content { padding: 10px 0 10px 25px; }
+    .document-group { margin-bottom: 22px; }
+    .document-group:last-child { margin-bottom: 0; }
 
     .document-type {
       display: block;
@@ -95,8 +66,11 @@
       margin-bottom: 6px;
     }
 
-
-    /* DOCUMENTS DANS CHAQUE GROUPE */
+    .document-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
 
     .document {
       display: flex;
@@ -106,9 +80,7 @@
       padding: 4px 0;
     }
 
-    .document-title {
-      font-size: 0.95em;
-    }
+    .document-title { font-size: 0.95em; }
 
     .open-button {
       color: white;
@@ -119,17 +91,29 @@
       flex-shrink: 0;
     }
 
-    .open-button:hover {
-      opacity: 1;
+    .open-button:hover { opacity: 1; }
+
+    /* Dans ces deux rubriques, le lien était centré sur le libellé et le titre. */
+    .document-group.centered-link:has(.document:only-child) {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      column-gap: 20px;
+      padding: 4px 0;
     }
 
+    .centered-link:has(.document:only-child) .document-list,
+    .centered-link .document:only-child { display: contents; }
 
-    /* IMAGE */
+    .centered-link .document:only-child .open-button {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      align-self: center;
+    }
 
     .terminale-image {
       width: 320px;
       max-width: 80%;
-      margin: 0 auto 45px auto;
+      margin: 0 auto 45px;
       background-color: #000;
       padding: 10px;
       border-radius: 8px;
@@ -141,9 +125,6 @@
       display: block;
       border-radius: 4px;
     }
-
-
-    /* NAVIGATION */
 
     .navigation {
       margin-top: 60px;
@@ -157,492 +138,200 @@
       margin: 0 12px;
     }
 
-    .navigation a:hover {
-      color: white;
-    }
-
-
-    /* VERSION MOBILE */
+    .navigation a:hover { color: white; }
 
     @media (max-width: 600px) {
-
-      .container {
-        width: 90%;
-        padding: 40px 10px;
-      }
-
-      .theme-content {
-        padding-left: 15px;
-      }
-
-      .document {
-        gap: 10px;
-      }
-
-      .document-title {
-        font-size: 0.9em;
-      }
-
-      .open-button {
-        font-size: 0.8em;
-      }
-
+      .container { padding: 40px 10px; }
+      .theme-content { padding-left: 15px; }
+      .document { gap: 10px; }
+      .document-group.centered-link:has(.document:only-child) { column-gap: 10px; }
+      .document-title { font-size: 0.9em; }
+      .open-button { font-size: 0.8em; }
     }
-
   </style>
-
 </head>
-
-
 <body>
+  <div class="container">
+    <h1>Les cours, TPs et animations</h1>
+    <p class="subtitle">Seconde - Physique Chimie</p>
+    <div class="separator"></div>
 
-<div class="container">
-
-
-  <h1>Les cours, TPs et animations</h1>
-
-  <p class="subtitle">
-    Seconde - Physique Chimie
-  </p>
-
-  <div class="separator"></div>
-
-
-  <div class="terminale-image">
-
-    <img
-      src="../images/image-terminale-2.png"
-      alt="Illustration Seconde Physique Chimie"
-    >
-
-  </div>
-
-
-  <!-- Rappel de Math -->
-
-  <details>
-
-    <summary>
-      Rappel de Math
-    </summary>
-
-    <div class="theme-content">
-
-
-      <div class="document">
-
-        <div class="document-info">
-
-          <span class="document-type">
-            Cours
-          </span>
-
-          <span class="document-title">
-            Rappel de Math
-          </span>
-
-        </div>
-
-        <a
-          href="cours/2ND_Cours_00_Rappel_math.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-
-      </div>
-
-        
-
-
-      
+    <div class="terminale-image">
+      <img src="../images/image-terminale-2.png" alt="Illustration Seconde Physique Chimie">
     </div>
 
-  </details>
-
-
-
-  <!-- CORPS PUR ET MELANGE -->
-
-  <details>
-
-    <summary>
-      Corps pur et mélange
-    </summary>
-
-    <div class="theme-content">
-
-      <!-- COURS -->
-
-        
-         <div class="document-group">
-
-          <span class="document-type">
-            Cours
-          </span>
-          
-          <div class="document">
-
-          <span class="document-title">
-           Corps pur et mélange
-          </span>
-       
-           
-        <a
-          href="cours/2ND_Cours_01_Corps_purs_et_melanges.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
+    <!-- Pour ajouter une ressource, copie un bloc <li>…</li> dans la liste de la rubrique.
+         Modifie le titre et le chemin du fichier dans href. -->
+    <details>
+      <summary>Rappel de Math</summary>
+      <div class="theme-content">
+        <!-- COURS -->
+        <div class="document-group centered-link">
+          <span class="document-type">Cours</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Rappel de Math</span>
+              <a class="open-button" href="cours/2ND_Cours_00_Rappel_math.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
       </div>
+    </details>
 
-     </div>
-
-      <!-- TP -->
-
-      <div class="document-group">
-
-          <span class="document-type">
-            TP et Activité Documentaire
-          </span>
-        <div class="document">
-          
-          <span class="document-title">
-           TP 1 : Corps purs et mélanges
-          </span>
-          
-        <a
-          href="cours/2ND_TP_01.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-      </div>
-
-
-      <div class="document">
-          
-          <span class="document-title">
-           TP 2 : Identification d’espèces chimiques
-          </span>
-          
-        <a
-          href="cours/2ND_TP_02.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-      </div>
-    
-     </div>
-
-     <div class="document">
-
-        <div class="document-info">
-
-          <span class="document-type">
-            Correction
-          </span>
-
-          <span class="document-title">
-            Applications et exercices
-          </span>
-
+    <details>
+      <summary>Corps pur et mélange</summary>
+      <div class="theme-content">
+        <!-- COURS -->
+        <div class="document-group">
+          <span class="document-type">Cours</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Corps pur et mélange</span>
+              <a class="open-button" href="cours/2ND_Cours_01_Corps_purs_et_melanges.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
         </div>
 
-        <a
-          href="cours/2ND_Cours_01_Correction.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
+        <!-- TP ET ACTIVITÉ DOCUMENTAIRE -->
+        <div class="document-group">
+          <span class="document-type">TP et Activité Documentaire</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">TP 1 : Corps purs et mélanges</span>
+              <a class="open-button" href="cours/2ND_TP_01.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
 
-      </div>
-
-      </div>
-  </details>
-
-
-
-
-  <!-- Atome et cortège électronique -->
-
-  <details>
-
-    <summary>
-      Atome et cortège électronique
-    </summary>
-
-    <div class="theme-content">
-
-    <!-- COURS -->
-      
-      <div class="document-group">
-        
-        <span class="document-type">
-          Cours
-        </span>
-        
-        <div class="document">
-          
-          <span class="document-title">
-           Atome et cortège électronique
-          </span>
-          <a
-            href="cours/2ND_Cours_02_Atome_cortege_electronique.pdf"
-            target="_blank"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-          
+            <li class="document">
+              <span class="document-title">TP 2 : Identification d’espèces chimiques</span>
+              <a class="open-button" href="cours/2ND_TP_02.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
         </div>
-        
-      </div>
-      
-      <!-- TP -->
 
-      <div class="document-group">
-
-          <span class="document-type">
-            TP et Activité Documentaire
-          </span>
-        <div class="document">
-          
-          <span class="document-title">
-           AD 1 : L'atome
-          </span>
-          
-        <a
-          href="tp/2ND_AD_01_Atome.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-      </div>
-
-
-       <div class="document">
-          
-          <span class="document-title">
-           AD 2 : Espèce chimique
-          </span>
-          
-        <a
-          href="tp/2ND_AD_02_Espece_chimique.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-      </div>
-
-
-      <div class="document">
-          
-          <span class="document-title">
-           AD 3 : Configuration électronique
-          </span>
-          
-        <a
-          href="tp/2ND_AD_03_Configuration_electronique.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-      </div>
-     </div>
-
-       <!-- Correction -->
-      <div class="document-group">
-        
-        <span class="document-type">
-          Correction
-        </span>
-
-         <div class="document">
-          <span class="document-title">
-            Cours 2 : Applications et exercices 
-          </span>
-        <a
-          href="cours/2ND_Cours_02_Correction.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-      </div>
-
-        <div class="document">
-          <span class="document-title">
-            Activité Documentaire 3
-          </span>
-        <a
-          href="tp/2ND_AD_03_Correction.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-      </div>
-        
-      </div>
-
-      </div>
-    
-  </details>
-
-
-
-  <!--           Entités stables -->
-
-  <details>
-
-    <summary>
-         Entités stables
-    </summary>
-
-    <div class="theme-content">
-
-    <!-- COURS -->
-      
-      <div class="document-group">
-        
-        <span class="document-type">
-          Cours
-        </span>
-        
-        <div class="document">
-          
-          <span class="document-title">
-           Entités stables
-          </span>
-          <a
-            href="cours/2ND_Cours_03_Entites_stables.pdf"
-            target="_blank"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-          
+        <!-- CORRECTION -->
+        <div class="document-group centered-link">
+          <span class="document-type">Correction</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Applications et exercices</span>
+              <a class="open-button" href="cours/2ND_Cours_01_Correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
         </div>
-        
       </div>
-      
-  
+    </details>
 
-       <!-- Correction -->
-      <div class="document-group">
-        
-        <span class="document-type">
-          Correction
-        </span>
-
-         <div class="document">
-          <span class="document-title">
-            Cours 3 : Applications et exercices 
-          </span>
-        <a
-          href="cours/2ND_Cours_03_Correction.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
-      </div>
-
-      </div>
-
-      </div>
-    
-  </details>
-
-
-
-  <!--       Lois de l'électricité -->
-
-  <details>
-
-    <summary>
-      Les circuits électriques
-    </summary>
-
-    <div class="theme-content">
-
-    <!-- COURS -->
-      
-      <div class="document-group">
-        
-        <span class="document-type">
-          Cours
-        </span>
-        
-        <div class="document">
-          
-          <span class="document-title">
-          Les circuits électriques
-          </span>
-          <a
-            href="cours/2ND_Cours_04_Loi_de_elec.pdf"
-            target="_blank"
-            class="open-button"
-          >
-            Ouvrir →
-          </a>
-          
+    <details>
+      <summary>Atome et cortège électronique</summary>
+      <div class="theme-content">
+        <!-- COURS -->
+        <div class="document-group">
+          <span class="document-type">Cours</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Atome et cortège électronique</span>
+              <a class="open-button" href="cours/2ND_Cours_02_Atome_cortege_electronique.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
         </div>
-        
+
+        <!-- TP ET ACTIVITÉ DOCUMENTAIRE -->
+        <div class="document-group">
+          <span class="document-type">TP et Activité Documentaire</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">AD 1 : L'atome</span>
+              <a class="open-button" href="tp/2ND_AD_01_Atome.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">AD 2 : Espèce chimique</span>
+              <a class="open-button" href="tp/2ND_AD_02_Espece_chimique.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">AD 3 : Configuration électronique</span>
+              <a class="open-button" href="tp/2ND_AD_03_Configuration_electronique.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- CORRECTION -->
+        <div class="document-group">
+          <span class="document-type">Correction</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Cours 2 : Applications et exercices</span>
+              <a class="open-button" href="cours/2ND_Cours_02_Correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+
+            <li class="document">
+              <span class="document-title">Activité Documentaire 3</span>
+              <a class="open-button" href="tp/2ND_AD_03_Correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
       </div>
-      
-      <!-- TP -->
+    </details>
 
-      <div class="document-group">
+    <details>
+      <summary>Entités stables</summary>
+      <div class="theme-content">
+        <!-- COURS -->
+        <div class="document-group">
+          <span class="document-type">Cours</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Entités stables</span>
+              <a class="open-button" href="cours/2ND_Cours_03_Entites_stables.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
 
-          <span class="document-type">
-            TP et Activité Documentaire
-          </span>
-
-      <div class="document">
-          
-          <span class="document-title">
-           AD 5 : Rappel sur les lois de l'électricité
-          </span>
-          
-        <a
-          href="tp/2ND_AD_05_Rappel_Loi_electricite.pdf"
-          target="_blank"
-          class="open-button"
-        >
-          Ouvrir →
-        </a>
+        <!-- CORRECTION -->
+        <div class="document-group">
+          <span class="document-type">Correction</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Cours 3 : Applications et exercices</span>
+              <a class="open-button" href="cours/2ND_Cours_03_Correction.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
       </div>
-     </div>
-   </div>
-    
-  </details>
+    </details>
 
-  <div class="navigation">
+    <details>
+      <summary>Les circuits électriques</summary>
+      <div class="theme-content">
+        <!-- COURS -->
+        <div class="document-group">
+          <span class="document-type">Cours</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">Les circuits électriques</span>
+              <a class="open-button" href="cours/2ND_Cours_04_Loi_de_elec.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
 
-    <a href="../seconde.html">
-      ← Seconde
-    </a>
+        <!-- TP ET ACTIVITÉ DOCUMENTAIRE -->
+        <div class="document-group">
+          <span class="document-type">TP et Activité Documentaire</span>
+          <ul class="document-list">
+            <li class="document">
+              <span class="document-title">AD 5 : Rappel sur les lois de l'électricité</span>
+              <a class="open-button" href="tp/2ND_AD_05_Rappel_Loi_electricite.pdf" target="_blank" rel="noopener">Ouvrir →</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </details>
 
-    <a href="../index.html">
-      Accueil
-    </a>
-
+    <div class="navigation">
+      <a href="../seconde.html">← Seconde</a>
+      <a href="../index.html">Accueil</a>
+    </div>
   </div>
-
-
-</div>
-
 </body>
-
 </html>
